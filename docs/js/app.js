@@ -235,7 +235,7 @@
   }
 
   /* ---------- ranking por causa ---------- */
-  var CAUSA_COR = { C34: '--s1', C16: '--s2', C50: '#d6609a', C61: '#00a888' };
+  var CAUSA_COR = { C34: '--pet-azul', C16: '--pet-laranja', C50: '--pet-vermelho', C61: '--pet-verde' }; /* cores do PET */
   function causaCor(cid) { var v = CAUSA_COR[cid]; return !v ? 'transparent' : (v.charAt(0) === '-' ? css(v) : v); }
   function renderRank() {
     $('#r-geral').setAttribute('aria-pressed', state.rank === 'geral');
