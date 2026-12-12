@@ -1,0 +1,11 @@
+# Arquivos do R/RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Rapp.history
+
+# Downloads brutos do IBGE (o script baixa de novo sozinho)
+dados/brutos/
+
+# Bases originais com óbitos por bairro e ANO (células pequenas): ficam só no computador
+dados/originais/

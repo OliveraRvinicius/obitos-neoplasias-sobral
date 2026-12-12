@@ -1,3 +1,5 @@
+![PET-Saúde Digital: Dados Visualizados](docs/img/capa-pet-saude-digital.png)
+
 # Óbitos por neoplasias malignas em Sobral-CE, 2016 a 2025
 
 Projeto do **PET-Saúde Digital (UFC Sobral)**. Painel interativo (Leaflet + Chart.js) com o mapa dos óbitos por câncer (CID-10 C00 a C97) de moradores de Sobral por bairro da sede e por distrito, evolução anual, perfil dos óbitos e principais causas. O repositório traz também a base de dados agregada, o GeoPackage e os scripts em R.
@@ -6,7 +8,7 @@ Projeto do **PET-Saúde Digital (UFC Sobral)**. Painel interativo (Leaflet + Cha
 
 ## Ver o painel
 
-Depois de ativar o GitHub Pages (pasta `/docs`): `https://oliverarvinicius.github.io/obitos-neoplasias-sobral/`
+**[oliverarvinicius.github.io/obitos-neoplasias-sobral](https://oliverarvinicius.github.io/obitos-neoplasias-sobral/)**
 
 ## Estrutura
 

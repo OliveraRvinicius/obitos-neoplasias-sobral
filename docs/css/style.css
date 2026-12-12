@@ -47,6 +47,9 @@ a { color: var(--accent); }
 /* Cabeçalho */
 .top { background: var(--surface); border-bottom: 1px solid var(--line); padding: 28px 0 24px; }
 .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+.top-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 360px); gap: 28px; align-items: center; }
+.capa { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); display: block; }
+@media (max-width: 760px) { .top-grid { grid-template-columns: 1fr; gap: 18px; } .capa { max-width: 420px; } }
 .top h1 { font-size: clamp(26px, 4.4vw, 40px); line-height: 1.12; max-width: 30ch; }
 .lead { margin-top: 10px; color: var(--ink2); max-width: 62ch; font-size: 16px; }
 
