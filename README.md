@@ -17,12 +17,12 @@ obitos-neoplasias-sobral/
 ├── docs/                         # o site (é o que o GitHub Pages publica)
 │   ├── index.html, css/, js/, vendor/
 │   └── data/
-│       ├── bairros.json                # polígonos dos bairros e distritos + óbitos por quinquênio
+│       ├── bairros.json                # polígonos dos bairros e distritos + total de óbitos
 │       ├── dados.json                  # dados dos gráficos (total do município)
-│       ├── obitos_por_area_periodo.csv # óbitos por área e período
+│       ├── obitos_por_area.csv         # óbitos por área, 2016-2025
 │       └── serie_municipio_ano.csv     # série anual do município
 ├── dados/
-│   ├── sobral_neoplasias.gpkg    # GeoPackage (camadas: areas, obitos_por_area_periodo, serie_municipio_ano)
+│   ├── sobral_neoplasias.gpkg    # GeoPackage (camadas: areas, obitos_por_area, serie_municipio_ano)
 │   └── areas_obitos.csv          # mesma base das áreas, sem geometria (abre no Excel)
 ├── R/
 │   ├── 01_base_bairros.R         # aplica a proteção de células pequenas e gera site/GeoPackage
@@ -45,7 +45,7 @@ obitos-neoplasias-sobral/
 
 ## Proteção de dados
 
-Por bairro e distrito, os óbitos são publicados só em dois quinquênios (2016-2020 e 2021-2025) e no total de 10 anos, nunca ano a ano. Valores de 1 a 4 aparecem como "menos de 5". Quando um quinquênio tem menos de 5, o outro da mesma área também é omitido ("não divulgado"), para que o valor pequeno não possa ser obtido pela diferença com o total. A série ano a ano é mostrada apenas para o município.
+Por bairro e distrito, os óbitos são publicados só como total de 2016 a 2025, nunca ano a ano. Totais de 1 a 4 aparecem como "menos de 5". A série ano a ano é mostrada apenas para o município.
 
 ## Limitações
 

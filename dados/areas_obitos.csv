@@ -1,51 +1,51 @@
-id,nome,tipo,obitos_2016_2020,obitos_2016_2020_obs,obitos_2021_2025,obitos_2021_2025_obs,obitos_2016_2025,obitos_2016_2025_obs,area_km2
-padre-ibiapina,Padre Ibiapina,bairro,18,,12,,30,,0.59
-campo-dos-velhos,Campo dos Velhos,bairro,11,,32,,43,,0.989
-jeronimo-prado,Jerônimo Prado,bairro,0,,5,,5,,0.933
-alto-da-brasilia,Alto da Brasília,bairro,34,,31,,65,,0.799
-novo-recanto,Novo Recanto,bairro,8,,18,,26,,1.463
-jocely-dantas,Jocely Dantas,bairro,0,,,menos de 5,,menos de 5,1.139
-vila-uniao,Vila União,bairro,22,,27,,49,,0.525
-cohab-ii,Cohab II,bairro,29,,38,,67,,2.422
-pedrinhas,Pedrinhas,bairro,21,,20,,41,,0.229
-dom-jose,Dom José,bairro,36,,27,,63,,0.514
-nova-caicara,Nova Caiçara,bairro,,menos de 5,,não divulgado,19,,0.558
-domingos-olimpio,Domingos Olímpio,bairro,10,,22,,32,,0.465
-pedro-mendes,Pedro Mendes,bairro,,menos de 5,,menos de 5,6,,4.136
-junco,Junco,bairro,56,,41,,97,,0.82
-alto-do-cristo,Alto do Cristo,bairro,32,,44,,76,,0.502
-padre-palhano,Padre Palhano,bairro,29,,30,,59,,0.952
-gerardo-cristino,Gerardo Cristino,bairro,9,,21,,30,,2.042
-parque-silvana,Parque Silvana,bairro,,menos de 5,,não divulgado,14,,0.289
-sinha-saboia,Sinhá Sabóia,bairro,55,,48,,103,,0.442
-jose-euclides,José Euclides,bairro,61,,70,,131,,1.756
-centro,Centro,bairro,127,,118,,245,,2.359
-sumare,Sumaré,bairro,35,,36,,71,,1.443
-coracao-de-jesus,Coração de Jesus,bairro,,menos de 5,,não divulgado,9,,0.367
-dom-expedito,Dom Expedito,bairro,17,,13,,30,,1.841
-cohab-iii,Cohab III,bairro,23,,9,,32,,0.694
-expectativa,Expectativa,bairro,40,,29,,69,,0.86
-edmundo-coelho,Edmundo Coelho,bairro,0,,0,,0,,3.32
-maria-do-carmo,Maria do Carmo,bairro,0,,0,,0,,3.098
-renato-parente,Renato Parente,bairro,,menos de 5,,não divulgado,13,,6.033
-belchior,Belchior,bairro,0,,10,,10,,6.42
-distrito-industrial,Distrito Industrial,bairro,0,,,menos de 5,,menos de 5,1.449
-cohab-i,Cohab I,bairro,,menos de 5,,não divulgado,10,,2.032
-juvencio-de-andrade,Juvêncio de Andrade,bairro,0,,,menos de 5,,menos de 5,2.64
-jaibaras,Jaibaras,distrito,29,,40,,69,,240.495
-patriarca,Patriarca,distrito,14,,15,,29,,57.303
-baracho,Baracho,distrito,7,,5,,12,,45.903
-jordao,Jordão,distrito,31,,30,,61,,71.193
-pedra-de-fogo,Pedra de Fogo,distrito,0,,0,,0,,34.097
-taperuaba,Taperuaba,distrito,30,,35,,65,,207.635
-rafael-arruda,Rafael Arruda,distrito,27,,28,,55,,31.922
-sao-jose-do-torto,São José do Torto,distrito,13,,10,,23,,43.052
-patos,Patos,distrito,,menos de 5,,não divulgado,12,,121.037
-aracatiacu,Aracatiaçu,distrito,38,,32,,70,,366.528
-bilheira,Bilheira,distrito,6,,8,,14,,151.51
-caracara,Caracará,distrito,6,,10,,16,,218.213
-bonfim,Bonfim,distrito,16,,6,,22,,31.029
-aprazivel,Aprazível,distrito,24,,27,,51,,79.745
-sede-distrito,Sede (distrito),contexto,,sem dado (área de contexto),,sem dado (área de contexto),,sem dado (área de contexto),157.056
-caioca,Caioca,distrito,8,,5,,13,,114.842
-salgado-dos-machados,Salgado dos Machados,distrito,7,,7,,14,,96.214
+id,nome,tipo,obitos_2016_2025,obitos_2016_2025_obs,area_km2
+padre-ibiapina,Padre Ibiapina,bairro,30,,0.59
+campo-dos-velhos,Campo dos Velhos,bairro,43,,0.989
+jeronimo-prado,Jerônimo Prado,bairro,5,,0.933
+alto-da-brasilia,Alto da Brasília,bairro,65,,0.799
+novo-recanto,Novo Recanto,bairro,26,,1.463
+jocely-dantas,Jocely Dantas,bairro,,menos de 5,1.139
+vila-uniao,Vila União,bairro,49,,0.525
+cohab-ii,Cohab II,bairro,67,,2.422
+pedrinhas,Pedrinhas,bairro,41,,0.229
+dom-jose,Dom José,bairro,63,,0.514
+nova-caicara,Nova Caiçara,bairro,19,,0.558
+domingos-olimpio,Domingos Olímpio,bairro,32,,0.465
+pedro-mendes,Pedro Mendes,bairro,6,,4.136
+junco,Junco,bairro,97,,0.82
+alto-do-cristo,Alto do Cristo,bairro,76,,0.502
+padre-palhano,Padre Palhano,bairro,59,,0.952
+gerardo-cristino,Gerardo Cristino,bairro,30,,2.042
+parque-silvana,Parque Silvana,bairro,14,,0.289
+sinha-saboia,Sinhá Sabóia,bairro,103,,0.442
+jose-euclides,José Euclides,bairro,131,,1.756
+centro,Centro,bairro,245,,2.359
+sumare,Sumaré,bairro,71,,1.443
+coracao-de-jesus,Coração de Jesus,bairro,9,,0.367
+dom-expedito,Dom Expedito,bairro,30,,1.841
+cohab-iii,Cohab III,bairro,32,,0.694
+expectativa,Expectativa,bairro,69,,0.86
+edmundo-coelho,Edmundo Coelho,bairro,0,,3.32
+maria-do-carmo,Maria do Carmo,bairro,0,,3.098
+renato-parente,Renato Parente,bairro,13,,6.033
+belchior,Belchior,bairro,10,,6.42
+distrito-industrial,Distrito Industrial,bairro,,menos de 5,1.449
+cohab-i,Cohab I,bairro,10,,2.032
+juvencio-de-andrade,Juvêncio de Andrade,bairro,,menos de 5,2.64
+jaibaras,Jaibaras,distrito,69,,240.495
+patriarca,Patriarca,distrito,29,,57.303
+baracho,Baracho,distrito,12,,45.903
+jordao,Jordão,distrito,61,,71.193
+pedra-de-fogo,Pedra de Fogo,distrito,0,,34.097
+taperuaba,Taperuaba,distrito,65,,207.635
+rafael-arruda,Rafael Arruda,distrito,55,,31.922
+sao-jose-do-torto,São José do Torto,distrito,23,,43.052
+patos,Patos,distrito,12,,121.037
+aracatiacu,Aracatiaçu,distrito,70,,366.528
+bilheira,Bilheira,distrito,14,,151.51
+caracara,Caracará,distrito,16,,218.213
+bonfim,Bonfim,distrito,22,,31.029
+aprazivel,Aprazível,distrito,51,,79.745
+sede-distrito,Sede (distrito),contexto,,sem dado (área de contexto),157.056
+caioca,Caioca,distrito,13,,114.842
+salgado-dos-machados,Salgado dos Machados,distrito,14,,96.214

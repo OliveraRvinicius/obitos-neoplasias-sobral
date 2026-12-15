@@ -8,20 +8,14 @@
 #   dados/originais/obitos_por_area_ano.csv   óbitos por área (bairro/distrito) e ano
 #
 # SAÍDA (estas sim são publicadas):
-#   docs/data/bairros.json               polígonos + óbitos por quinquênio (usado pelo site)
-#   docs/data/obitos_por_area_periodo.csv  tabela para download
-#   dados/sobral_neoplasias.gpkg         GeoPackage (camadas areas, obitos_por_area_periodo,
-#                                        serie_municipio_ano)
+#   docs/data/bairros.json         polígonos + total de óbitos 2016-2025 (usado pelo site)
+#   docs/data/obitos_por_area.csv  tabela para download
+#   dados/sobral_neoplasias.gpkg   GeoPackage (camadas areas, obitos_por_area, serie_municipio_ano)
 #   dados/areas_obitos.csv               mesma base das áreas, sem geometria (Excel)
 #
 # REGRA DE PROTEÇÃO (supressão de células pequenas):
-#   1. Por área, os óbitos são somados em 2016-2020, 2021-2025 e no total.
-#   2. Valores de 1 a 4 viram "menos de 5" (código -1 no site).
-#   3. Supressão complementar: se um quinquênio tem menos de 5 e o outro não,
-#      o outro também é escondido (código -2), senão daria para calcular o
-#      pequeno fazendo total menos o grande.
-#   4. Se os dois quinquênios têm menos de 5 e o total só pode vir de uma
-#      combinação (ex.: 8 = 4 + 4), o total também é escondido.
+#   Por área, só o total de 2016 a 2025 é publicado (nunca ano a ano).
+#   Totais de 1 a 4 óbitos viram "menos de 5" (código -1 no site).
 #
 # Como rodar: abra o .Rproj no RStudio, abra este arquivo e clique em "Source".
 # =============================================================================
@@ -45,38 +39,16 @@ obitos_ano  <- read_csv("dados/originais/obitos_por_area_ano.csv", show_col_type
 serie_mun   <- read_csv("docs/data/serie_municipio_ano.csv", show_col_types = FALSE)
 
 
-# ---- 3. Somar por quinquênio -------------------------------------------------------
+# ---- 3. Somar os 10 anos e aplicar a regra de proteção ---------------------------
 
-quinq <- obitos_ano |>
-  mutate(periodo = if_else(ano <= 2020, "q1", "q2")) |>
-  group_by(area, tipo, periodo) |>
-  summarise(obitos = sum(obitos), .groups = "drop") |>
-  pivot_wider(names_from = periodo, values_from = obitos, values_fill = 0) |>
-  mutate(total = q1 + q2)
-
-
-# ---- 4. Aplicar a regra de proteção -------------------------------------------------
-
-codigo <- function(v) if_else(v >= 1 & v <= 4, -1, v)   # 1 a 4 vira -1
-
-# Quantas combinações (a, b), com a e b entre 1 e 4, somam o total?
-n_combinacoes <- function(total) map_int(total, \(t) sum((t - 1:4) %in% 1:4))
-
-quinq <- quinq |>
-  mutate(
-    p1  = codigo(q1),
-    p2  = codigo(q2),
-    tot = codigo(total),
-    # regra 3: supressão complementar
-    p2  = if_else(p1 == -1 & p2 >= 5, -2, p2),
-    p1  = if_else(p2 == -1 & p1 >= 5, -2, p1),
-    # regra 4: total que só tem uma combinação possível
-    tot = if_else(p1 == -1 & p2 == -1 & tot >= 5 & n_combinacoes(total) == 1, -2, tot)
-  )
+totais <- obitos_ano |>
+  group_by(area, tipo) |>
+  summarise(total = sum(obitos), .groups = "drop") |>
+  mutate(tot = if_else(total >= 1 & total <= 4, -1, total))   # 1 a 4 vira -1
 
 # Conferências: os totais originais precisam bater com o município
-cat("Óbitos com área mapeada:", sum(quinq$total), "de", sum(serie_mun$obitos_total), "\n")
-cat("Áreas com algum valor protegido:", sum(quinq$p1 < 0 | quinq$p2 < 0 | quinq$tot < 0), "\n")
+cat("Óbitos com área mapeada:", sum(totais$total), "de", sum(serie_mun$obitos_total), "\n")
+cat("Áreas com 'menos de 5':", sum(totais$tot == -1), "\n")
 
 
 # ---- 5. Corrigir geometrias -----------------------------------------------------------
@@ -94,7 +66,7 @@ poligonos <- poligonos |>
 # ---- 6. Arquivo do site (docs/data/bairros.json) ----------------------------------------
 
 site <- poligonos |>
-  left_join(select(quinq, area, tipo, p1, p2, tot), by = c("nome" = "area", "tipo"))
+  left_join(select(totais, area, tipo, tot), by = c("nome" = "area", "tipo"))
 
 if (file.exists("docs/data/bairros.json")) file.remove("docs/data/bairros.json")
 st_write(site, "docs/data/bairros.json", driver = "GeoJSON",
@@ -103,40 +75,32 @@ st_write(site, "docs/data/bairros.json", driver = "GeoJSON",
 
 # ---- 7. Tabela para download --------------------------------------------------------------
 
-observacao <- function(v) case_when(v == -1 ~ "menos de 5",
-                                    v == -2 ~ "não divulgado (protege outra célula)",
-                                    TRUE ~ "")
+tabela <- totais |>
+  transmute(area, tipo, periodo = "2016-2025",
+            obitos = if_else(tot >= 0, tot, NA_real_),
+            observacao = if_else(tot == -1, "menos de 5", "")) |>
+  arrange(tipo, area)
 
-tabela <- quinq |>
-  select(area, tipo, `2016-2020` = p1, `2021-2025` = p2, `2016-2025` = tot) |>
-  pivot_longer(-c(area, tipo), names_to = "periodo", values_to = "codigo") |>
-  mutate(obitos = if_else(codigo >= 0, codigo, NA_real_),
-         observacao = observacao(codigo)) |>
-  select(-codigo)
-
-write_csv(tabela, "docs/data/obitos_por_area_periodo.csv", na = "")
+write_csv(tabela, "docs/data/obitos_por_area.csv", na = "")
 
 
 # ---- 8. GeoPackage e CSV das áreas ---------------------------------------------------------
 
 areas <- poligonos |>
-  left_join(select(quinq, area, tipo, p1, p2, tot), by = c("nome" = "area", "tipo")) |>
+  left_join(select(totais, area, tipo, tot), by = c("nome" = "area", "tipo")) |>
   mutate(
-    obitos_2016_2020     = if_else(p1 >= 0, p1, NA_real_),
-    obitos_2016_2020_obs = observacao(p1),
-    obitos_2021_2025     = if_else(p2 >= 0, p2, NA_real_),
-    obitos_2021_2025_obs = observacao(p2),
     obitos_2016_2025     = if_else(tot >= 0, tot, NA_real_),
-    obitos_2016_2025_obs = observacao(tot),
+    obitos_2016_2025_obs = case_when(tipo == "contexto" ~ "sem dado (área de contexto)",
+                                     tot == -1 ~ "menos de 5", TRUE ~ ""),
     # área em km², em SIRGAS 2000 / UTM 24S (EPSG 31984)
     area_km2 = round(as.numeric(st_area(st_transform(geometry, 31984))) / 1e6, 3)
   ) |>
-  select(-p1, -p2, -tot)
+  select(-tot)
 
 arquivo_gpkg <- "dados/sobral_neoplasias.gpkg"
 if (file.exists(arquivo_gpkg)) file.remove(arquivo_gpkg)
 st_write(areas,     arquivo_gpkg, layer = "areas", quiet = TRUE)
-st_write(tabela,    arquivo_gpkg, layer = "obitos_por_area_periodo", append = TRUE, quiet = TRUE)
+st_write(tabela,    arquivo_gpkg, layer = "obitos_por_area", append = TRUE, quiet = TRUE)
 st_write(serie_mun, arquivo_gpkg, layer = "serie_municipio_ano", append = TRUE, quiet = TRUE)
 
 areas |> st_drop_geometry() |> write_csv("dados/areas_obitos.csv", na = "")

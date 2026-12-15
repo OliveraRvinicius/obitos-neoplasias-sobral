@@ -21,10 +21,10 @@
   }
 
   /* ---------- valores do mapa ---------- */
-  /* Por privacidade, os dados por área vêm agregados em 2 quinquênios e no total de 10 anos.
-     Códigos: -1 = de 1 a 4 óbitos ("menos de 5"); -2 = não divulgado (supressão complementar). */
-  var PER = { all: { k: 'tot', txt: '2016 a 2025' }, p1: { k: 'p1', txt: '2016 a 2020' }, p2: { k: 'p2', txt: '2021 a 2025' } };
-  function val(p) { return p[PER[state.periodo].k]; }
+  /* Por privacidade, os dados por área vêm só no total de 2016 a 2025.
+     Código -1 = de 1 a 4 óbitos ("menos de 5"). */
+  var PER = { all: { k: 'tot', txt: '2016 a 2025' } };
+  function val(p) { return p.tot; }
   function sk(v) { return v >= 0 ? v : (v === -1 ? 0.5 : -1); } /* valor só para ordenar */
   function txtN(v, curto) {
     if (v === -1) return curto ? '<5' : 'menos de 5 óbitos';
@@ -36,8 +36,7 @@
   function computeBreaks() {
     var vals = [];
     areas().forEach(function (f) {
-      if (state.periodo === 'all') vals.push(f.properties.tot);
-      else { vals.push(f.properties.p1); vals.push(f.properties.p2); } /* os dois quinquênios juntos, para as cores serem comparáveis */
+      vals.push(f.properties.tot);
     });
     vals = vals.filter(function (v) { return v >= 5; }).sort(function (a, b) { return a - b; });
     var q = function (p) { return vals[Math.min(vals.length - 1, Math.floor(p * vals.length))]; };
@@ -143,28 +142,18 @@
   }
   function renderPanel() {
     var el = $('#panel'), f = state.sel && byId[state.sel];
-    if (!f) { el.innerHTML = '<p class="hint">Clique em uma área do mapa ou em um nome da lista para comparar os dois quinquênios.</p>'; return; }
+    if (!f) { el.innerHTML = '<p class="hint">Clique em uma área do mapa ou em um nome da lista para ver os números da área.</p>'; return; }
     var p = f.properties, v = val(p), list = sorted(), N = list.length;
     var pos = list.findIndex(function (x) { return x.properties.id === p.id; }) + 1;
     var when = PER[state.periodo].txt;
     var meta = v >= 5 ? pos + 'º entre ' + N + (p.tipo === 'bairro' ? ' bairros' : ' áreas') + ' · ' : (v === 0 ? 'Sem óbitos neste período · ' : '');
     var tot = D.mapa.localizados;
     meta += p.tot >= 5 ? pct(p.tot, tot) + ' dos óbitos com localização no mapa (2016 a 2025)' : 'Menos de 5 óbitos em 2016 a 2025';
-    var qs = [p.p1, p.p2], rot = ['2016 a 2020', '2021 a 2025'];
-    var max = Math.max.apply(null, qs.concat([5])), W = 320, H = 96, bw = 90, gap = 50, base = 74, c = colors(), bars = '';
-    qs.forEach(function (n, i) {
-      var h = n >= 0 ? Math.round((n / max) * 52) : (n === -1 ? Math.round((4 / max) * 52) : 0), x = 45 + i * (bw + gap);
-      var on = state.periodo === 'all' || PER[state.periodo].k === ['p1', 'p2'][i];
-      if (n !== -2) bars += '<rect x="' + x + '" y="' + (base - h) + '" width="' + bw + '" height="' + Math.max(h, 1) + '" rx="3" fill="' + (on ? c.accent : c.muted) + '"' + (n === -1 ? ' fill-opacity="0.45"' : '') + '></rect>';
-      bars += '<text class="v" x="' + (x + bw / 2) + '" y="' + (base - h - 4) + '" text-anchor="middle">' + txtN(n, true) + '</text>' +
-        '<text x="' + (x + bw / 2) + '" y="' + (base + 13) + '" text-anchor="middle">' + rot[i] + '</text>';
-    });
     el.innerHTML = '<div class="p-tipo">' + (p.tipo === 'bairro' ? 'Bairro da sede' : 'Distrito ou localidade') + '</div>' +
       '<div class="p-nome">' + esc(p.nome) + '</div>' +
       '<div class="p-val"><b>' + (v >= 0 ? fmt.format(v) : txtN(v, true)) + '</b><span>' + (v >= 0 ? (v === 1 ? 'óbito' : 'óbitos') : (v === -1 ? 'óbitos' : '')) + ' · ' + when + '</span></div>' +
       '<div class="p-meta">' + meta + '</div>' +
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Óbitos em ' + esc(p.nome) + ': 2016 a 2020, ' + txtN(p.p1) + '; 2021 a 2025, ' + txtN(p.p2) + '.">' + bars + '</svg>' +
-      (p.p1 === -2 || p.p2 === -2 ? '<p class="p-meta">Um dos períodos não é divulgado para que o outro, com menos de 5 óbitos, não possa ser calculado pela diferença.</p>' : '');
+      (v >= 5 ? '<div class="p-meta">Média de ' + fmt1.format(v / D.anos.length) + ' óbitos por ano.</div>' : '');
   }
   function renderList() {
     var list = sorted().slice(0, 10), max = Math.max(1, sk(val(list[0].properties)));
@@ -186,9 +175,6 @@
     state.view = v; state.sel = null; syncControls(); showLayer(); restyle();
   }
   function initControls() {
-    var s = $('#periodo');
-    s.innerHTML = '<option value="all">2016 a 2025 (soma)</option><option value="p1">2016 a 2020</option><option value="p2">2021 a 2025</option>';
-    s.addEventListener('change', function () { state.periodo = s.value; restyle(); });
     $('#v-bairro').addEventListener('click', function () { setView('bairro'); });
     $('#v-distrito').addEventListener('click', function () { setView('distrito'); });
     $('#toplist').addEventListener('click', function (e) { var b = e.target.closest('button[data-id]'); if (b) select(b.dataset.id, true); });
@@ -214,7 +200,7 @@
     var picoI = M.total.indexOf(Math.max.apply(null, M.total));
     $('#notes').innerHTML = [
       '<li><b>São números absolutos, não taxas.</b> Bairros com mais moradores tendem a ter mais óbitos. Para comparar áreas é preciso dividir pela população de cada uma, que este painel ainda não traz.</li>',
-      '<li><b>Por que o mapa não mostra cada ano.</b> Por bairro há poucos óbitos por ano, e um número muito pequeno numa área pequena pode identificar a pessoa. Por isso o mapa usa períodos de 5 anos e o total, e valores de 1 a 4 aparecem como \u201cmenos de 5\u201d. Quando um período tem menos de 5, o outro período da mesma área também é omitido, para que ele não possa ser calculado pela diferença com o total. A série ano a ano aparece só para o município inteiro.</li>',
+      '<li><b>Por que o mapa mostra só o total de 10 anos.</b> Por bairro há poucos óbitos por ano, e um número muito pequeno numa área pequena pode identificar a pessoa. Por isso o mapa soma os 10 anos, e valores de 1 a 4 aparecem como \u201cmenos de 5\u201d. A série ano a ano aparece só para o município inteiro.</li>',
       '<li><b>O que ficou fora do mapa.</b> ' + fmt.format(nl) + ' óbitos (' + pct(nl, T) + ') não têm bairro ou estão em localidades sem limite no mapa. Eles entram em todos os gráficos.</li>',
       '<li><b>Mortalidade prematura</b> são as mortes entre 30 e 69 anos, faixa usada pelo Ministério da Saúde para acompanhar doenças crônicas.</li>',
       '<li><b>Série anual.</b> O maior número foi em ' + D.anos[picoI] + ' (' + fmt.format(M.total[picoI]) + ' óbitos). O número de óbitos também depende de quantas pessoas vivem e envelhecem na cidade.</li>',
@@ -225,11 +211,11 @@
   function renderAreasTable() {
     var rows = GJ.features.filter(function (f) { return f.properties.tipo !== 'contexto'; })
       .sort(function (a, b) { return sk(b.properties.tot) - sk(a.properties.tot) || a.properties.nome.localeCompare(b.properties.nome, 'pt-BR'); });
-    var head = '<tr><th>Área</th><th>Tipo</th><th>2016 a 2020</th><th>2021 a 2025</th><th>Total</th></tr>';
+    var head = '<tr><th>Área</th><th>Tipo</th><th>Óbitos 2016 a 2025</th></tr>';
     var body = rows.map(function (f) {
       var p = f.properties;
       return '<tr><td>' + esc(p.nome) + '</td><td>' + (p.tipo === 'bairro' ? 'Bairro' : 'Distrito/localidade') + '</td>' +
-        '<td>' + txtN(p.p1, true) + '</td><td>' + txtN(p.p2, true) + '</td><td><b>' + txtN(p.tot, true) + '</b></td></tr>';
+        '<td><b>' + txtN(p.tot, true) + '</b></td></tr>';
     }).join('');
     $('#tabela-areas').innerHTML = '<thead>' + head + '</thead><tbody>' + body + '</tbody>';
   }
