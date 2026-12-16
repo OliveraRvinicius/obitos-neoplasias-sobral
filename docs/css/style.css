@@ -83,13 +83,12 @@ main { padding-top: 20px; padding-bottom: 32px; display: flex; flex-direction: c
 /* Cartões */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
 .card h2 { font-size: 19px; line-height: 1.25; text-transform: uppercase; letter-spacing: .02em; color: var(--accent); display: flex; align-items: center; gap: 10px; }
-/* marcador igual em todos os títulos: mosaico 2x2 com as cores do PET */
-.card h2::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 2px;
-  background:
-    linear-gradient(var(--pet-vermelho), var(--pet-vermelho)) 0 0 / 50% 50% no-repeat,
-    linear-gradient(var(--pet-amarelo), var(--pet-amarelo)) 100% 0 / 50% 50% no-repeat,
-    linear-gradient(var(--pet-verde), var(--pet-verde)) 0 100% / 50% 50% no-repeat,
-    linear-gradient(var(--pet-laranja), var(--pet-laranja)) 100% 100% / 50% 50% no-repeat; }
+/* marcador colorido antes de cada título, como os blocos da capa */
+.card h2::before { content: ""; flex: none; width: 14px; height: 14px; background: var(--pet-vermelho); border-radius: 0 14px 0 0; }
+.grid2 > .card:nth-child(4n+1) h2::before, .stack > .card:nth-child(2) h2::before { background: var(--pet-amarelo); border-radius: 14px 0 0 0; }
+.grid2 > .card:nth-child(4n+2) h2::before { background: var(--pet-verde); border-radius: 0 0 14px 0; }
+.grid2 > .card:nth-child(4n+3) h2::before, .stack > .card:nth-child(1) h2::before { background: var(--pet-laranja); border-radius: 0; }
+.card.wide h2::before { background: var(--pet-azul2); border-radius: 0 0 0 14px; }
 .sub { color: var(--ink2); font-size: 13.5px; margin-top: 3px; }
 .card-head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 14px; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; }
@@ -121,7 +120,9 @@ main { padding-top: 20px; padding-bottom: 32px; display: flex; flex-direction: c
 
 .side { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .panel { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--surface-2); min-height: 178px; }
-.panel .hint { color: var(--ink2); font-size: 14px; }
+.panel.empty { min-height: 0; padding: 6px 2px; border: 0; background: none; }
+.panel .hint { color: var(--ink2); font-size: 12.5px; margin: 0; }
+.panel.empty .hint::before { content: "\2139\FE0E"; margin-right: 6px; color: var(--accent); }
 .panel .p-tipo { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink2); font-weight: 600; }
 .panel .p-nome { font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.15; margin: 2px 0 6px; }
 .panel .p-val { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -131,15 +132,19 @@ main { padding-top: 20px; padding-bottom: 32px; display: flex; flex-direction: c
 .panel svg { width: 100%; height: auto; display: block; }
 .panel svg text { fill: var(--ink2); font: 500 9.5px var(--font-body); }
 .panel svg text.v { fill: var(--ink); font-weight: 600; }
-.side-h { font: 700 13px var(--font-body); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-top: 4px; }
+/* quadro de destaque: maiores números */
+.top-box { border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; padding: 12px 12px 10px; background: var(--surface-2); }
+.side-h { font: 700 17px var(--font-display); text-transform: uppercase; letter-spacing: .02em; color: var(--accent); margin: 0 0 2px; display: flex; align-items: center; gap: 8px; }
+.side-h::before { content: ""; flex: none; width: 12px; height: 12px; background: var(--pet-vermelho); border-radius: 0 12px 0 0; }
+.side-sub { font-size: 12px; color: var(--ink2); margin: 0 0 8px; }
 .top-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-.top-list button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 20px minmax(0, 1fr) 64px 34px; gap: 8px; align-items: center; padding: 5px 6px; border-radius: 6px; cursor: pointer; font-size: 13.5px; }
-.top-list button:hover { background: var(--surface-2); }
+.top-list button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 20px minmax(0, 1fr) 64px 34px; gap: 8px; align-items: center; padding: 5px 6px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.top-list button:hover { background: var(--surface); }
 .top-list button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
-.top-list button[aria-current="true"] { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--accent); }
+.top-list button[aria-current="true"] { background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
 .top-list .rk { color: var(--ink2); font-variant-numeric: tabular-nums; text-align: right; }
 .top-list .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.top-list .bar { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.top-list .bar { height: 10px; background: var(--line); border-radius: 4px; overflow: hidden; }
 .top-list .bar i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
 .top-list .vl { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .note { margin-top: 12px; font-size: 13px; color: var(--ink2); }

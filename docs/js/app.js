@@ -142,7 +142,8 @@
   }
   function renderPanel() {
     var el = $('#panel'), f = state.sel && byId[state.sel];
-    if (!f) { el.innerHTML = '<p class="hint">Clique em uma área do mapa ou em um nome da lista para ver os números da área.</p>'; return; }
+    el.classList.toggle('empty', !f);
+    if (!f) { el.innerHTML = '<p class="hint">Clique numa área do mapa ou da lista para ver os detalhes.</p>'; return; }
     var p = f.properties, v = val(p), list = sorted(), N = list.length;
     var pos = list.findIndex(function (x) { return x.properties.id === p.id; }) + 1;
     var when = PER[state.periodo].txt;

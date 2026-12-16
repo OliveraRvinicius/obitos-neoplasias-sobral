@@ -6,12 +6,12 @@
 <title>Óbitos por neoplasias em Sobral</title>
 <meta name="claude:search" content="Painel interativo com mapa colorido por bairro e gráficos sobre óbitos por câncer em Sobral, Ceará, de 2016 a 2025. Dá para alternar entre bairros da sede e distritos, clicar numa área para ver a evolução e consultar rankings por causa, sexo, idade, raça/cor e escolaridade. Também chamado de dashboard de mortalidade por neoplasias.">
 <meta name="description" content="Painel interativo de óbitos por neoplasias malignas em Sobral (CE), 2016 a 2025: mapa por bairro e distrito, evolução anual, perfil dos óbitos e principais causas.">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700&display=swap">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
@@ -56,8 +56,11 @@
       </div>
       <aside class="side">
         <div id="panel" class="panel" aria-live="polite"></div>
-        <h3 class="side-h">Maiores números</h3>
-        <ol class="top-list" id="toplist"></ol>
+        <div class="top-box">
+          <h3 class="side-h">Maiores números</h3>
+          <p class="side-sub">As 10 áreas com mais óbitos de 2016 a 2025. Clique para ver no mapa.</p>
+          <ol class="top-list" id="toplist"></ol>
+        </div>
       </aside>
     </div>
     <p class="note" id="map-note"></p>
@@ -126,6 +129,6 @@
 
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>
