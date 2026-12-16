@@ -222,7 +222,7 @@
 
   /* ---------- ranking por causa ---------- */
   var CAUSA_COR = { C34: '--pet-azul', C16: '--pet-laranja', C50: '--pet-vermelho', C61: '--pet-verde' }; /* cores do PET */
-  function causaCor(cid) { var v = CAUSA_COR[cid]; return !v ? 'transparent' : (v.charAt(0) === '-' ? css(v) : v); }
+  function causaCor(cid) { var v = CAUSA_COR[cid] || '--muted-bar'; return v.charAt(0) === '-' ? css(v) : v; } /* demais causas: cinza */
   function renderRank() {
     $('#r-geral').setAttribute('aria-pressed', state.rank === 'geral');
     $('#r-prem').setAttribute('aria-pressed', state.rank === 'prem');
@@ -236,7 +236,7 @@
       }).join('') + '</tr>';
     }
     $('#rank').innerHTML = '<thead>' + head + '</thead><tbody>' + body + '</tbody>';
-    var key = [['C34', 'Pulmão e brônquios'], ['C16', 'Estômago'], ['C50', 'Mama'], ['C61', 'Próstata']];
+    var key = [['C34', 'Pulmão e brônquios'], ['C16', 'Estômago'], ['C50', 'Mama'], ['C61', 'Próstata'], ['outras', 'Outras']];
     $('#causes-key').innerHTML = key.map(function (k) { return '<li><i style="background:' + causaCor(k[0]) + '"></i>' + k[1] + '</li>'; }).join('');
   }
 
@@ -269,7 +269,7 @@
   function renderCharts() {
     charts.forEach(function (c) { c.destroy(); }); charts = [];
     var c = colors(), font = css('--font-body'), M = D.municipio, anos = D.anos;
-    Chart.defaults.font.family = font; Chart.defaults.font.size = 12; Chart.defaults.color = c.ink2;
+    Chart.defaults.locale = 'pt-BR'; Chart.defaults.font.family = font; Chart.defaults.font.size = 12; Chart.defaults.color = c.ink2;
     Chart.defaults.animation = reduce ? false : { duration: 400 };
     var grid = { color: c.line, drawTicks: false }, noGrid = { display: false };
     var tipBase = { backgroundColor: c.surface, titleColor: c.ink, bodyColor: c.ink, borderColor: c.line, borderWidth: 1, padding: 10, boxPadding: 4 };
@@ -311,7 +311,7 @@
     mk('c-raca', { type: 'bar',
       data: { labels: rc.map(function (r) { return r[0]; }), datasets: [{ data: rc.map(function (r) { return r[1]; }), backgroundColor: c.accent, borderRadius: 3 }] },
       options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-        scales: { x: { beginAtZero: true, grace: '42%', grid: grid, border: { display: false } }, y: { grid: noGrid } },
+        scales: { x: { beginAtZero: true, grace: window.innerWidth < 560 ? '80%' : '42%', grid: grid, border: { display: false } }, y: { grid: noGrid } }, /* espaço para o rótulo no celular */
         plugins: { legend: { display: false },
           tooltip: Object.assign({}, tipBase, { callbacks: { label: function (it) { return fmt.format(it.raw) + ' óbitos (' + pct(it.raw, D.total_obitos) + ')'; } } }),
           barLabels: lab(rc.map(function (r) { return fmt.format(r[1]) + ' (' + pct(r[1], D.total_obitos) + ')'; })) } },

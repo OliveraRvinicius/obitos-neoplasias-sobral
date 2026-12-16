@@ -52,6 +52,12 @@ Por bairro e distrito, os óbitos são publicados só como total de 2016 a 2025,
 - O mapa mostra **números absolutos**. Áreas mais populosas tendem a ter mais óbitos; para comparar áreas é preciso calcular taxas com a população de cada bairro/distrito.
 - Os polígonos dos bairros foram digitalizados pela equipe e podem ter pequenas sobreposições nas divisas.
 
+## Próximos passos
+
+1. Calcular a taxa de mortalidade por 100 mil habitantes em cada bairro e distrito, com a população do Censo 2022.
+2. Comparar Sobral com o Ceará e o Brasil pela taxa padronizada por idade.
+3. Avaliar autocorrelação espacial (I de Moran) com alguma variável socioeconômica por bairro (renda, escolaridade ou outro indicador de qualidade de vida), considerando o número pequeno de áreas.
+
 ## Fontes
 
 - BRASIL. Ministério da Saúde. **Sistema de Informações sobre Mortalidade (SIM)**. Base da Secretaria Municipal de Saúde de Sobral, extraída em 2026. Óbitos por residência, Sobral-CE, 2016-2025; 2025 preliminar. Diferença de 0,4% em relação ao TabNet/DATASUS consultado em 12/12/2026.
